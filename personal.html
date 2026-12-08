@@ -456,14 +456,13 @@
             </div>
 
             <div class="hero-title-layout">
-                <h1 class="hero-title text-5xl md:text-7xl font-black tracking-tight leading-tight">
-                    Interessi<br>personali
+                <h1 class="hero-title personal-main-title">
+                    Musica, viaggi<br class="hidden sm:block"> e newsletter
                 </h1>
-                <span class="hub-chip-destination personal title-chip" aria-label="Personal space chip"><span class="hub-chip personal" aria-hidden="true"><span class="hub-usb-drive"><span class="hub-usb-inlay"><span class="hub-usb-mark"><i class="fa-solid fa-compass"></i></span><span class="hub-chip-code">PH / 02</span><span class="hub-usb-led"></span></span></span></span>
             </div>
 
-            <p class="text-base md:text-xl text-slate-500 max-w-2xl mx-auto mt-8 leading-relaxed reveal">
-                Musica, viaggi e newsletter.
+            <p class="personal-hero-intro text-base md:text-xl text-slate-500 max-w-2xl mx-auto mt-8 leading-relaxed reveal">
+                Suoni, luoghi e idee che vale la pena conservare.
             </p>
 
             <a class="hero-scroll-cue" href="#discover" aria-label="Scorri alle sezioni Personal">
@@ -472,56 +471,80 @@
 
         </section>
 
-        <!-- Personal sections: editorial chapters linking to their dedicated pages -->
-        <section id="discover" class="personal-discover max-w-5xl mx-auto px-6 pb-28">
-            <div class="flex items-center justify-between mb-8 reveal">
-                <div>
-                    <p class="text-xs font-extrabold uppercase tracking-[.2em] text-cyan-600 mb-2">Interessi</p>
-                    <h2 class="text-2xl md:text-3xl font-black text-slate-800">Nel tempo libero</h2>
+        <!-- Continuous personal journey: each visual chapter opens its dedicated area. -->
+        <section id="discover" class="personal-world" aria-label="Musica, viaggi e newsletter">
+            <div class="personal-world-backdrop" aria-hidden="true">
+                <span class="world-orbit world-orbit-one"></span>
+                <span class="world-orbit world-orbit-two"></span>
+                <span class="world-grain"></span>
+            </div>
+
+            <a class="personal-chapter chapter-music" href="personal/music.html" aria-label="Apri la sezione Musica">
+                <div class="chapter-content">
+                    <div class="chapter-kicker"><span>01</span> Ascoltare / Suonare</div>
+                    <h2>Musica<span class="chapter-period">.</span></h2>
+                    <p>Chitarra, registrazioni e playlist. Tracce, suoni e idee che prendono forma tra ciò che suono e ciò che ascolto.</p>
+                    <div class="chapter-reference">
+                        <span class="reference-line"></span>
+                        <span>Ascolti, strumenti e sessioni</span>
+                    </div>
+                    <span class="chapter-link">Entra nella sezione <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
                 </div>
-                <span class="hidden sm:block text-xs font-semibold text-slate-400">03 sezioni</span>
-            </div>
+                <div class="chapter-art music-art" aria-hidden="true">
+                    <div class="music-orbit"></div>
+                    <div class="vinyl-record"><span></span></div>
+                    <div class="music-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="music-note note-one">♪</div>
+                    <div class="music-note note-two">♫</div>
+                    <div class="art-caption">SIDE A — PERSONAL ARCHIVE</div>
+                </div>
+            </a>
 
-            <div class="personal-sections-list">
-                <a class="personal-section reveal" href="personal/music.html" aria-label="Apri la sezione Musica">
-                    <div class="personal-section-copy">
-                        <div class="personal-section-meta">01 / Musica</div>
-                        <h3>Musica</h3>
-                        <p class="personal-section-description">Chitarra, registrazioni e playlist. Una raccolta di ciò che suono e ascolto.</p>
-                        <span class="personal-section-cta">Esplora la sezione <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            <a class="personal-chapter chapter-travel" href="personal/nature.html" aria-label="Apri la sezione Viaggi e fotografie">
+                <div class="chapter-content">
+                    <div class="chapter-kicker"><span>02</span> Esplorare / Osservare</div>
+                    <h2>Viaggi<span class="chapter-period">.</span></h2>
+                    <p>Fotografie e luoghi raccolti lungo il percorso. Frammenti di città, paesaggi e momenti da ritrovare.</p>
+                    <div class="chapter-reference">
+                        <span class="reference-line"></span>
+                        <span>Luoghi, itinerari e fotografie</span>
                     </div>
-                    <span class="personal-section-visual" aria-hidden="true">
-                        <span class="personal-section-number">01</span>
-                        <i class="fa-solid fa-guitar"></i>
-                    </span>
-                </a>
+                    <span class="chapter-link">Guarda i luoghi <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                </div>
+                <div class="chapter-art travel-art" aria-hidden="true">
+                    <div class="travel-map-lines"></div>
+                    <div class="travel-photo photo-back"><span>FIELD NOTES / 02</span></div>
+                    <div class="travel-photo photo-front"><span class="photo-coordinate">45° 27' N — 9° 11' E</span></div>
+                    <div class="travel-route"><span></span><span></span><span></span></div>
+                    <div class="travel-stamp">GO<br>BEYOND</div>
+                    <div class="art-caption">PLACES WORTH REMEMBERING</div>
+                </div>
+            </a>
 
-                <a class="personal-section reveal" href="personal/nature.html" aria-label="Apri la sezione Viaggi e fotografie">
-                    <div class="personal-section-copy">
-                        <div class="personal-section-meta">02 / Viaggi e fotografie</div>
-                        <h3>Viaggi</h3>
-                        <p class="personal-section-description">Fotografie e luoghi raccolti durante i viaggi.</p>
-                        <span class="personal-section-cta">Guarda le fotografie <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            <a class="personal-chapter chapter-newsletter" href="personal/journal.html" aria-label="Apri la sezione Newsletter">
+                <div class="chapter-content">
+                    <div class="chapter-kicker"><span>03</span> Leggere / Approfondire</div>
+                    <h2>Newsletter<span class="chapter-period">.</span></h2>
+                    <p>Una raccolta di newsletter, articoli e spunti. Idee interessanti, selezionate e da leggere con calma.</p>
+                    <div class="chapter-reference">
+                        <span class="reference-line"></span>
+                        <span>Letture selezionate e archivio</span>
                     </div>
-                    <span class="personal-section-visual" aria-hidden="true">
-                        <span class="personal-section-number">02</span>
-                        <i class="fa-solid fa-camera-retro"></i>
-                    </span>
-                </a>
-
-                <a class="personal-section reveal" href="personal/journal.html" aria-label="Apri la sezione Newsletter">
-                    <div class="personal-section-copy">
-                        <div class="personal-section-meta">03 / Letture</div>
-                        <h3>Newsletter</h3>
-                        <p class="personal-section-description">Le newsletter che seguo e gli articoli che vale la pena leggere.</p>
-                        <span class="personal-section-cta">Vai alle newsletter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="chapter-link">Sfoglia le letture <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                </div>
+                <div class="chapter-art newsletter-art" aria-hidden="true">
+                    <div class="paper-sheet paper-sheet-back"></div>
+                    <div class="paper-sheet paper-sheet-front">
+                        <div class="paper-masthead">THE PERSONAL EDIT</div>
+                        <div class="paper-rule"></div>
+                        <div class="paper-headline">Ideas<br>to keep.</div>
+                        <div class="paper-copy-lines"><i></i><i></i><i></i><i></i></div>
+                        <div class="paper-footer">ISSUE Nº 003 / NOTES & LINKS</div>
                     </div>
-                    <span class="personal-section-visual" aria-hidden="true">
-                        <span class="personal-section-number">03</span>
-                        <i class="fa-regular fa-newspaper"></i>
-                    </span>
-                </a>
-            </div>
+                    <div class="newsletter-orbit"></div>
+                    <div class="art-caption">A SMALL COLLECTION OF IDEAS</div>
+                </div>
+            </a>
         </section>
 
     </main>
@@ -584,11 +607,11 @@
                 entries.forEach((entry) => {
                     entry.target.classList.toggle('is-active', entry.isIntersecting);
                 });
-            }, { threshold: 0.34, rootMargin: '-8% 0px -8% 0px' });
-            document.querySelectorAll('.personal-section').forEach(section => chapterObserver.observe(section));
+            }, { threshold: 0.18, rootMargin: '-12% 0px -12% 0px' });
+            document.querySelectorAll('.personal-chapter').forEach(section => chapterObserver.observe(section));
         } else {
             revealItems.forEach((element) => element.classList.add('visible'));
-            document.querySelectorAll('.personal-section').forEach(section => section.classList.add('is-active'));
+            document.querySelectorAll('.personal-chapter').forEach(section => section.classList.add('is-active'));
         }
     </script>
 
