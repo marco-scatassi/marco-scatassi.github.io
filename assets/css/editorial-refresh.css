@@ -387,3 +387,79 @@ button, input, textarea, select { font: inherit; }
     opacity:1;transform:none;transition:none;
   }
 }
+
+
+/* Final correction: destination chips must match the connector-free silhouette
+   visible on index.html. The body fills the chip wrapper; no USB plug is drawn. */
+.hub-chip-destination .hub-usb-drive {
+  inset:0 7px 0 !important;
+  border-radius:18px 18px 14px 14px !important;
+}
+.hub-chip-destination .hub-usb-drive::before,
+.hub-chip-destination .hub-usb-drive::after {
+  content:none !important;
+  display:none !important;
+}
+.hero-title-layout .title-chip .hub-usb-drive {
+  inset:0 6px 0 !important;
+}
+.hero-title-layout .title-chip .hub-usb-drive::before,
+.hero-title-layout .title-chip .hub-usb-drive::after {
+  content:none !important;
+  display:none !important;
+}
+
+/* Keep the gradient clipped to glyphs: without these declarations it paints
+   the entire h1 rectangle and makes the actual title appear to be missing. */
+.personal-page .personal-hero .hero-title-layout {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(18px,3vw,34px);
+  width:100%;
+  min-height:0;
+  padding:0;
+}
+.personal-page .personal-hero .hero-title-layout .hero-title {
+  display:block;
+  flex:0 1 auto;
+  width:auto;
+  max-width:100%;
+  margin:0;
+  padding:0;
+  text-align:center;
+  background:linear-gradient(100deg,#172638 10%,#00aeca 60%,#e83e91 100%);
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  color:transparent !important;
+  line-height:1.08;
+  overflow:visible;
+}
+.personal-page .personal-hero .hero-title-layout .title-chip {
+  position:relative;
+  top:auto;
+  right:auto;
+  flex:0 0 auto;
+  transform:rotate(18deg);
+}
+@media(max-width:760px) {
+  .personal-page .personal-hero .hero-title-layout {
+    flex-direction:column;
+    gap:16px;
+  }
+  .personal-page .personal-hero .hero-title-layout .hero-title {
+    width:100%;
+    font-size:clamp(2.35rem,7.4vw,3.2rem);
+    line-height:1.06;
+  }
+  .personal-page .personal-hero .hero-title-layout .title-chip {
+    width:52px;
+    height:84px;
+  }
+}
+@media(max-width:420px) {
+  .personal-page .personal-hero .hero-title-layout .hero-title {
+    font-size:clamp(2.1rem,8.5vw,2.55rem);
+  }
+}
