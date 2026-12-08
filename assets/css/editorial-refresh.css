@@ -954,3 +954,96 @@ body.travel-page .page-hero-title {
   padding-bottom:.16em;
   letter-spacing:-.055em;
 }
+
+
+/* Personal: restore the index chip as the destination of the shared transition. */
+.personal-page .hero-title-layout .title-chip {
+  view-transition-name: none;
+}
+.personal-page.hub-chip-arrival-pending .hero-title-layout .title-chip {
+  view-transition-name: hub-chip-flight;
+}
+
+/* A quiet editorial spine links the three chapters into one continuous journey. */
+.personal-page .personal-world-backdrop::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:3%;
+  bottom:3%;
+  left:clamp(43px,calc(max(24px,(100vw - 1120px)/2) + clamp(4px,2vw,24px) + 15px),199px);
+  width:1px;
+  background:linear-gradient(
+    180deg,
+    rgba(8,127,156,.12) 0%,
+    rgba(8,127,156,.62) 18%,
+    rgba(22,138,157,.58) 52%,
+    rgba(180,91,131,.62) 84%,
+    rgba(180,91,131,.12) 100%
+  );
+  transform-origin:top;
+  pointer-events:none;
+}
+.personal-page .personal-world-backdrop::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:3%;
+  bottom:3%;
+  left:clamp(39px,calc(max(24px,(100vw - 1120px)/2) + clamp(4px,2vw,24px) + 11px),195px);
+  width:9px;
+  opacity:.65;
+  background:
+    radial-gradient(circle at center 16%,#078da7 0 2px,transparent 2.5px),
+    radial-gradient(circle at center 50%,#168a9d 0 2px,transparent 2.5px),
+    radial-gradient(circle at center 84%,#b45b83 0 2px,transparent 2.5px);
+  pointer-events:none;
+}
+.personal-page .chapter-kicker span {
+  position:relative;
+  z-index:1;
+  background:#f7f9fc;
+  box-shadow:0 0 0 5px rgba(247,249,252,.92);
+}
+@media(max-width:760px) {
+  .personal-page .personal-world-backdrop::before {
+    left:43px;
+    opacity:.8;
+  }
+  .personal-page .personal-world-backdrop::after {
+    left:39px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .personal-page .personal-world-backdrop::before,
+  .personal-page .personal-world-backdrop::after {
+    transition:none;
+  }
+}
+
+
+/* A restrained moving marker makes the sequence read as one ongoing journey. */
+.personal-page .world-flow-marker {
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:clamp(43px,calc(max(24px,(100vw - 1120px)/2) + clamp(4px,2vw,24px) + 15px),199px);
+  width:7px;
+  height:7px;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:50%;
+  background:#168a9d;
+  box-shadow:0 0 0 3px rgba(22,138,157,.12);
+  transform:translate(-3px,-50%);
+  animation:personal-journey-flow 12s cubic-bezier(.45,0,.55,1) infinite;
+  pointer-events:none;
+}
+@keyframes personal-journey-flow {
+  0% { top:3%;opacity:0; }
+  8% { opacity:1; }
+  88% { opacity:1; }
+  100% { top:97%;opacity:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .personal-page .world-flow-marker { animation:none;top:3%;opacity:.8; }
+}
