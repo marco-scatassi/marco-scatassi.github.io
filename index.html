@@ -248,10 +248,15 @@
       try {
         sessionStorage.setItem('ph-chip-transition', JSON.stringify({ target: target.split('/').pop() }));
       } catch (_) {}
-      // Il browser abbina il chip sorgente a quello della pagina di arrivo
-      // e interpola posizione e dimensioni durante la navigazione cross-document.
-      if (!reducedMotion) chip.style.viewTransitionName = 'hub-chip-flight';
-      window.location.assign(target);
+      // Applica il nome prima della navigazione e forza il calcolo dello stile:
+      // la snapshot cross-document deve includere il chip sorgente nominato.
+      if (!reducedMotion) {
+        chip.style.viewTransitionName = 'hub-chip-flight';
+        chip.getBoundingClientRect();
+        requestAnimationFrame(() => requestAnimationFrame(() => window.location.assign(target)));
+      } else {
+        window.location.assign(target);
+      }
     }));
     window.addEventListener('pageshow', () => {
       choices.forEach(choice => { choice.disabled = false; });
