@@ -37,8 +37,8 @@ Il sito ha due aree principali:
 
 Pagine personali:
 - Musica — identità più dinamica e audio-visuale.
-- Nature / Memories — approccio fotografico ed editoriale; le immagini sono il contenuto principale.
-- Journal — raccolta editoriale di note e riflessioni.
+- Viaggi (`personal/travel.html`) — approccio fotografico ed editoriale; le immagini sono il contenuto principale.
+- Newsletter — raccolta delle pubblicazioni seguite.
 
 La home iniziale deve rendere immediata la scelta tra Portfolio e Personal. La metafora del chip USB e l'animazione verso le due aree fanno parte dell'identità e non vanno rimosse senza una motivazione progettuale forte.
 
@@ -134,7 +134,7 @@ Le card interamente cliccabili devono essere semanticamente e visivamente ricono
 - Prevedere feedback di caricamento, errore e assenza di contenuti.
 - Non avviare audio o video automaticamente.
 
-### Nature / Memories
+### Viaggi
 - Lasciare alle fotografie il ruolo principale.
 - Usare layout editoriali, didascalie e località quando disponibili.
 - Valutare lightbox e navigazione tra immagini, mantenendo accessibilità da tastiera e touch.
@@ -179,7 +179,7 @@ Non aggiungere effetti per aumentare artificialmente la complessità visiva. La 
 
 La migrazione dei token di palette è stata completata per tutte le sei pagine principali:
 - `index.html` e `portfolio.html` usano i token condivisi per le palette locali; il Portfolio usa gli stessi token anche nella configurazione colori di Tailwind e per le ombre cyan/pink;
-- `personal.html`, `personal/music.html`, `personal/nature.html` e `personal/journal.html` collegano background, testo e colori luminosi decorativi ai token condivisi;
+- `personal.html`, `personal/music.html`, `personal/travel.html` e `personal/journal.html` collegano background, testo e colori luminosi decorativi ai token condivisi;
 - nelle pagine personali i colori cyan, pink e yellow più luminosi restano assegnati a glow, gradienti e decorazioni: non sono stati sostituiti con le tonalità funzionali più scure.
 
 La migrazione riguarda i token di palette, non una riscrittura completa dei CSS: layout, componenti, trasparenze e dettagli specifici restano locali per preservare l'identità di ciascuna pagina.
