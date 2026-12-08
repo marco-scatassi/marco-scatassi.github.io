@@ -463,3 +463,264 @@ button, input, textarea, select { font: inherit; }
     font-size:clamp(2.1rem,8.5vw,2.55rem);
   }
 }
+
+
+/* Portfolio hero: match the Personal gradient treatment, clipped to the glyphs. */
+.portfolio-hero .portfolio-gradient-title {
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  color:transparent !important;
+  background:linear-gradient(100deg,#172638 10%,#087f9c 60%,#e83e91 100%);
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+}
+
+/* Personal landing — one continuous visual world, not a stack of bordered rows. */
+.personal-page .personal-hero { padding-bottom:clamp(54px,7vw,88px); }
+.personal-page .personal-main-title {
+  width:100%;
+  margin:0 auto;
+  font-size:clamp(2.8rem,6.8vw,5.7rem);
+  line-height:.99;
+  letter-spacing:-.065em;
+  font-weight:780;
+  text-wrap:balance;
+  color:transparent !important;
+  background:linear-gradient(105deg,#172638 8%,#087f9c 56%,#d93670 96%);
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+}
+.personal-page .personal-hero-intro { margin-top:24px; }
+.personal-page .personal-world {
+  --world-ink:#17283b;
+  --world-muted:#667789;
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  overflow:clip;
+  padding:clamp(24px,4vw,56px) max(24px,calc((100vw - 1120px)/2)) clamp(80px,10vw,140px);
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(0,174,202,.10),transparent 36%),
+    radial-gradient(ellipse at 83% 48%,rgba(217,54,112,.075),transparent 34%),
+    radial-gradient(ellipse at 26% 88%,rgba(8,127,156,.08),transparent 38%),
+    linear-gradient(180deg,#f5f8fc 0%,#f8fafc 48%,#f5f8fc 100%);
+}
+.personal-page .personal-world-backdrop { position:absolute;z-index:-1;inset:0;pointer-events:none;overflow:hidden; }
+.personal-page .world-orbit { position:absolute;display:block;border:1px solid rgba(8,127,156,.10);border-radius:50%; }
+.personal-page .world-orbit-one { width:76vw;height:76vw;top:3%;left:-39vw; }
+.personal-page .world-orbit-two { width:88vw;height:88vw;top:39%;right:-54vw;border-color:rgba(217,54,112,.10); }
+.personal-page .world-grain { position:absolute;inset:0;opacity:.2;background-image:radial-gradient(rgba(23,40,59,.20) .55px,transparent .7px);background-size:6px 6px;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 90%,transparent); }
+.personal-page .personal-chapter {
+  --chapter-accent:#087f9c;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(320px,1.08fr);
+  align-items:center;
+  gap:clamp(28px,6vw,92px);
+  min-height:clamp(570px,74svh,790px);
+  padding:clamp(48px,7vw,94px) clamp(4px,2vw,24px);
+  color:var(--world-ink);
+  text-decoration:none;
+  isolation:isolate;
+  outline-offset:8px;
+}
+.personal-page .personal-chapter + .personal-chapter { margin-top:clamp(16px,4vw,64px); }
+.personal-page .chapter-travel { --chapter-accent:#168a9d; }
+.personal-page .chapter-newsletter { --chapter-accent:#b45b83; }
+.personal-page .personal-chapter::before {
+  content:"";position:absolute;z-index:-1;inset:0 -20vw;
+  opacity:0;
+  background:radial-gradient(ellipse at 68% 50%,color-mix(in srgb,var(--chapter-accent) 9%,transparent),transparent 48%);
+  transition:opacity 900ms ease;
+}
+.personal-page .personal-chapter.is-active::before,
+.personal-page .personal-chapter:hover::before { opacity:1; }
+.personal-page .chapter-content {
+  position:relative;z-index:2;max-width:510px;
+  opacity:.42;transform:translate3d(0,42px,0);
+  transition:opacity 900ms cubic-bezier(.22,.75,.25,1),transform 1000ms cubic-bezier(.22,.75,.25,1);
+}
+.personal-page .personal-chapter.is-active .chapter-content,
+.personal-page .personal-chapter:hover .chapter-content,
+.personal-page .personal-chapter:focus-visible .chapter-content { opacity:1;transform:none; }
+.personal-page .chapter-kicker {
+  display:flex;align-items:center;gap:14px;margin-bottom:26px;
+  color:var(--chapter-accent);font:750 10px/1.2 var(--ph-font-body);
+  letter-spacing:.16em;text-transform:uppercase;
+}
+.personal-page .chapter-kicker span {
+  display:grid;place-items:center;width:30px;height:30px;
+  border:1px solid color-mix(in srgb,var(--chapter-accent) 35%,transparent);
+  border-radius:50%;font-size:9px;letter-spacing:0;
+}
+.personal-page .personal-chapter h2 {
+  margin:0;color:var(--world-ink);
+  font:780 clamp(3.2rem,7vw,6.3rem)/.94 var(--ph-font-display);
+  letter-spacing:-.075em;
+}
+.personal-page .chapter-period { color:var(--chapter-accent); }
+.personal-page .personal-chapter p {
+  max-width:430px;margin:26px 0 0;color:var(--world-muted);
+  font-size:clamp(14px,1.2vw,16px);line-height:1.85;
+}
+.personal-page .chapter-reference {
+  display:flex;align-items:center;gap:12px;margin-top:28px;
+  color:#718096;font:650 10px/1.4 var(--ph-font-body);letter-spacing:.08em;
+}
+.personal-page .reference-line { width:34px;height:1px;background:var(--chapter-accent); }
+.personal-page .chapter-link {
+  display:inline-flex;align-items:center;gap:12px;margin-top:34px;
+  color:var(--chapter-accent);font:750 12px/1.4 var(--ph-font-body);
+  transition:gap 220ms ease;
+}
+.personal-page .chapter-link i { font-size:10px; }
+.personal-page .personal-chapter:hover .chapter-link,
+.personal-page .personal-chapter:focus-visible .chapter-link { gap:18px; }
+.personal-page .chapter-art {
+  position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1.12;
+  opacity:.35;transform:translate3d(0,54px,0) scale(.91);
+  transition:opacity 1100ms ease,transform 1200ms cubic-bezier(.22,.75,.25,1);
+}
+.personal-page .personal-chapter.is-active .chapter-art,
+.personal-page .personal-chapter:hover .chapter-art,
+.personal-page .personal-chapter:focus-visible .chapter-art { opacity:1;transform:none; }
+.personal-page .art-caption {
+  position:absolute;left:8%;bottom:4%;color:rgba(23,40,59,.46);
+  font:700 8px/1 var(--ph-font-body);letter-spacing:.22em;
+}
+.personal-page .music-orbit {
+  position:absolute;inset:8%;border:1px solid rgba(217,54,112,.22);
+  border-radius:50%;transform:rotate(-22deg) scaleY(.55);
+}
+.personal-page .vinyl-record {
+  position:absolute;left:18%;top:12%;width:58%;aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle at center,#1b2b3c 0 2px,#27394b 3px 4px,#172638 5px 7px);
+  box-shadow:0 28px 60px rgba(23,40,59,.22),inset 0 0 0 1px rgba(255,255,255,.12);
+  transform:rotate(-18deg);
+}
+.personal-page .vinyl-record::before {
+  content:"";position:absolute;inset:35%;border-radius:50%;
+  background:radial-gradient(circle,#f5a1bc 0 8%,#d93670 9% 58%,#f6dbe5 60% 63%,#b82e62 64%);
+}
+.personal-page .vinyl-record span {
+  position:absolute;inset:48%;border-radius:50%;background:#172638;
+}
+.personal-page .music-wave {
+  position:absolute;left:5%;right:0;bottom:22%;height:28%;
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+  transform:rotate(-7deg);
+}
+.personal-page .music-wave i {
+  display:block;width:3.5%;height:var(--wave-height,35%);border-radius:8px;
+  background:linear-gradient(180deg,#00aeca,#d93670);opacity:.78;
+}
+.personal-page .music-wave i:nth-child(3n) { --wave-height:82%; }
+.personal-page .music-wave i:nth-child(3n + 1) { --wave-height:54%; }
+.personal-page .music-wave i:nth-child(4n) { --wave-height:100%; }
+.personal-page .music-note { position:absolute;color:#d93670;font-family:Georgia,serif; }
+.personal-page .note-one { right:13%;top:12%;font-size:clamp(38px,5vw,62px);transform:rotate(12deg); }
+.personal-page .note-two { right:5%;bottom:28%;font-size:clamp(26px,3vw,40px);color:#087f9c; }
+.personal-page .travel-map-lines {
+  position:absolute;inset:3%;border-radius:48%;
+  background:repeating-radial-gradient(ellipse at 58% 48%,transparent 0 22px,rgba(8,127,156,.16) 23px 24px,transparent 25px 42px);
+  transform:rotate(-18deg) scaleX(1.15);
+}
+.personal-page .travel-photo {
+  position:absolute;width:43%;height:60%;padding:12px;
+  background:rgba(255,255,255,.94);box-shadow:0 24px 60px rgba(23,40,59,.16);
+}
+.personal-page .photo-back {
+  left:15%;top:12%;transform:rotate(-12deg);
+  background:linear-gradient(150deg,#d9e8e8,#8baeb4 46%,#314b5d);
+}
+.personal-page .photo-front {
+  right:12%;top:20%;transform:rotate(9deg);
+  background:linear-gradient(155deg,rgba(255,255,255,.96) 0 8%,transparent 9%),linear-gradient(180deg,#9ac6d0 0%,#e7d4b0 48%,#718c78 49%,#314b4d 100%);
+}
+.personal-page .photo-front::after {
+  content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.55);
+}
+.personal-page .photo-coordinate {
+  position:absolute;left:16px;bottom:18px;color:white;
+  font:700 8px/1 var(--ph-font-body);letter-spacing:.12em;
+  text-shadow:0 1px 5px rgba(0,0,0,.4);
+}
+.personal-page .travel-photo span:not(.photo-coordinate) {
+  position:absolute;left:14px;bottom:14px;color:rgba(255,255,255,.8);
+  font:700 7px/1 var(--ph-font-body);letter-spacing:.12em;
+}
+.personal-page .travel-route {
+  position:absolute;left:12%;top:42%;width:75%;height:30%;
+  border:1px dashed rgba(217,54,112,.65);border-color:transparent transparent rgba(217,54,112,.65) transparent;
+  border-radius:50%;transform:rotate(-18deg);
+}
+.personal-page .travel-route span {
+  position:absolute;width:8px;height:8px;border:2px solid #fff;border-radius:50%;
+  background:#d93670;box-shadow:0 0 0 4px rgba(217,54,112,.15);
+}
+.personal-page .travel-route span:nth-child(1) { left:4%;bottom:12%; }
+.personal-page .travel-route span:nth-child(2) { left:52%;top:0; }
+.personal-page .travel-route span:nth-child(3) { right:4%;bottom:8%; }
+.personal-page .travel-stamp {
+  position:absolute;right:4%;top:4%;display:grid;place-content:center;
+  width:76px;height:76px;border:1px solid rgba(217,54,112,.5);border-radius:50%;
+  color:#d93670;text-align:center;font:800 10px/1.1 var(--ph-font-body);letter-spacing:.12em;
+  transform:rotate(12deg);
+}
+.personal-page .paper-sheet {
+  position:absolute;left:24%;top:8%;width:52%;height:78%;
+  border:1px solid rgba(23,40,59,.09);background:#fffefa;
+  box-shadow:0 24px 60px rgba(23,40,59,.14);
+}
+.personal-page .paper-sheet-back { transform:translate(-9%,5%) rotate(-9deg);background:#e8e5de; }
+.personal-page .paper-sheet-front { padding:9% 8%;transform:rotate(5deg); }
+.personal-page .paper-masthead {
+  color:#b45b83;font:800 8px/1 var(--ph-font-body);letter-spacing:.16em;
+}
+.personal-page .paper-rule { height:1px;margin:10px 0 16px;background:rgba(23,40,59,.18); }
+.personal-page .paper-headline {
+  color:#17283b;font:780 clamp(27px,4vw,43px)/.93 var(--ph-font-display);
+  letter-spacing:-.07em;
+}
+.personal-page .paper-copy-lines { display:grid;gap:6px;margin-top:18px; }
+.personal-page .paper-copy-lines i { display:block;width:100%;height:3px;background:#d9dfe4; }
+.personal-page .paper-copy-lines i:nth-child(2) { width:82%; }
+.personal-page .paper-copy-lines i:nth-child(3) { width:91%; }
+.personal-page .paper-copy-lines i:nth-child(4) { width:62%; }
+.personal-page .paper-footer {
+  position:absolute;left:8%;bottom:8%;color:#9a8b91;
+  font:700 6px/1 var(--ph-font-body);letter-spacing:.1em;
+}
+.personal-page .newsletter-orbit {
+  position:absolute;right:7%;bottom:12%;width:30%;aspect-ratio:1;
+  border:1px solid rgba(180,91,131,.4);border-radius:50%;
+}
+.personal-page .newsletter-orbit::after {
+  content:"";position:absolute;inset:12%;border:1px dashed rgba(180,91,131,.45);border-radius:50%;
+}
+@media(max-width:760px) {
+  .personal-page .personal-main-title { font-size:clamp(2.5rem,9vw,4rem);line-height:1.02; }
+  .personal-page .personal-world { padding:8px 20px 72px; }
+  .personal-page .personal-chapter {
+    grid-template-columns:1fr;gap:18px;min-height:0;
+    padding:66px 4px 74px;
+  }
+  .personal-page .chapter-content { max-width:620px; }
+  .personal-page .personal-chapter h2 { font-size:clamp(3.4rem,13vw,5.4rem); }
+  .personal-page .chapter-art { width:min(86%,440px);margin:0 auto; }
+  .personal-page .personal-chapter + .personal-chapter { margin-top:0; }
+  .personal-page .art-caption { bottom:1%; }
+}
+@media(max-width:440px) {
+  .personal-page .personal-main-title { font-size:clamp(2.15rem,9.3vw,2.7rem); }
+  .personal-page .personal-world { padding-inline:18px; }
+  .personal-page .personal-chapter { padding-block:54px 62px; }
+  .personal-page .chapter-art { width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .personal-page .chapter-content,.personal-page .chapter-art,
+  .personal-page .personal-chapter::before { opacity:1;transform:none;transition:none; }
+}
