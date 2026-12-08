@@ -1020,3 +1020,30 @@ body.travel-page .page-hero-title {
     transition:none;
   }
 }
+
+
+/* A restrained moving marker makes the sequence read as one ongoing journey. */
+.personal-page .world-flow-marker {
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:clamp(43px,calc(max(24px,(100vw - 1120px)/2) + clamp(4px,2vw,24px) + 15px),199px);
+  width:7px;
+  height:7px;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:50%;
+  background:#168a9d;
+  box-shadow:0 0 0 3px rgba(22,138,157,.12);
+  transform:translate(-3px,-50%);
+  animation:personal-journey-flow 12s cubic-bezier(.45,0,.55,1) infinite;
+  pointer-events:none;
+}
+@keyframes personal-journey-flow {
+  0% { top:3%;opacity:0; }
+  8% { opacity:1; }
+  88% { opacity:1; }
+  100% { top:97%;opacity:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .personal-page .world-flow-marker { animation:none;top:3%;opacity:.8; }
+}
