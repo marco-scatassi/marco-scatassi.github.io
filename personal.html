@@ -394,10 +394,9 @@
       const pending = JSON.parse(sessionStorage.getItem('ph-chip-transition') || 'null');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (pending && pending.target === location.pathname.split('/').pop() && !reducedMotion) {
+        // La classe va su <html>; il chip vive invece dentro <body class="personal-page">.
+        // Il CSS usa quindi un selettore discendente, non due classi sullo stesso nodo.
         document.documentElement.classList.add('hub-chip-arrival-pending');
-        const transitionOptIn = document.createElement('style');
-        transitionOptIn.textContent = '@view-transition { navigation: auto; }';
-        document.head.append(transitionOptIn);
       }
       sessionStorage.removeItem('ph-chip-transition');
     } catch (_) {}
