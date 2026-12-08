@@ -492,3 +492,11 @@ Intervento su `main`:
 - Nella navbar della landing Personal ho rimosso i link diretti alle tre sottopagine e inserito “Esplora”, che porta all'inizio del percorso. Le pagine di dettaglio mantengono invece i link tra sezioni: lì sono utili per spostarsi senza dover tornare alla panoramica.
 
 Verifiche statiche: classi semantiche presenti sui tre body; CSS condiviso caricato dopo gli stili specifici; navigazione landing senza link diretti alle sottopagine; tre link del percorso mantenuti; regole responsive e reduced-motion presenti. Nessun test browser visuale eseguito.
+
+
+### Correzione sfondi e gerarchia visiva della landing Personal — 2026-12-08
+
+- Allineato lo sfondo della landing Personal al linguaggio del Portfolio: fondo chiaro uniforme con griglia tecnica molto leggera.
+- Eliminati gli aloni radiali dietro ai contenuti e gli elementi decorativi illustrativi (vinile, note, collage fotografico, timbro e foglio grafico) che non risultavano coerenti con il resto del sito.
+- Le tre sezioni alternano ora superfici piene quasi impercettibili, mantenendo la griglia continua e senza separatori.
+- Corretto il line-height dei titoli per evitare il taglio dei discendenti; il titolo Newsletter mantiene regole responsive dedicate.
