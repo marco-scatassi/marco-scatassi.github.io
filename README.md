@@ -423,3 +423,16 @@ Secondo passaggio sui testi dell'area personale: ridotte ulteriormente formule p
 Aggiunta una favicon SVG condivisa (`/favicon.svg`), con fondo blu notte, monogramma geometrico ciano e accento rosa. Il riferimento è presente nell'head di tutte le pagine HTML, comprese le pagine annidate e il template album. Il formato SVG mantiene il simbolo nitido alle dimensioni ridotte e non richiede dipendenze o asset raster aggiuntivi.
 
 Verifica effettuata: controllo statico dei riferimenti nei file HTML e presenza dell'asset nella root. La visualizzazione effettiva e l'aggiornamento della cache favicon devono essere confermati nel browser dopo la pubblicazione.
+
+### Sistema condiviso di motion design
+
+È stato aggiunto un livello di movimento progressivo, separato dai layout delle singole pagine:
+- `assets/css/motion-system.css` centralizza curve, durate, transizioni tra documenti e rispetto di `prefers-reduced-motion`;
+- `assets/js/motion-system.js` usa IntersectionObserver per rivelare progressivamente sezioni e contenuti principali, senza dipendenze esterne;
+- il sistema viene caricato in Portfolio, Personal, Music, Nature, Journal e nel template degli album fotografici;
+- gli elementi che usano già la classe `.reveal` sono esclusi dal nuovo observer, per evitare conflitti con le animazioni esistenti;
+- se JavaScript o IntersectionObserver non sono disponibili, i contenuti restano visibili; con movimento ridotto le animazioni vengono disattivate.
+
+La Home mantiene la propria esperienza dei chip USB e le transizioni dedicate. Il nuovo sistema non interviene sul player musicale, sulle chiamate API o sui flussi applicativi.
+
+Verifica: controllati staticamente i collegamenti ai due asset condivisi nelle sei pagine/template aggiornati. Non sono stati eseguiti test in browser, misure prestazionali o verifiche visuali responsive; tali controlli restano da fare prima del merge.
