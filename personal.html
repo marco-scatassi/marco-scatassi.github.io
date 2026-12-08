@@ -544,139 +544,56 @@
 
         </section>
 
-        <!-- Personal sections -->
+        <!-- Personal sections: editorial chapters linking to their dedicated pages -->
         <section id="discover" class="personal-discover max-w-5xl mx-auto px-6 pb-28">
-
             <div class="flex items-center justify-between mb-8 reveal">
                 <div>
-                    <p class="text-xs font-extrabold uppercase tracking-[.2em] text-cyan-600 mb-2">
-                        Interessi
-                    </p>
-                    <h2 class="text-2xl md:text-3xl font-black text-slate-800">
-                        Nel tempo libero
-                    </h2>
+                    <p class="text-xs font-extrabold uppercase tracking-[.2em] text-cyan-600 mb-2">Interessi</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-800">Nel tempo libero</h2>
                 </div>
-
-                <span class="hidden sm:block text-xs font-semibold text-slate-400">
-                    3
-                </span>
+                <span class="hidden sm:block text-xs font-semibold text-slate-400">03 sezioni</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-                <!-- Card 1: Musica -->
-                <a href="personal/music.html"
-                   class="personal-card reveal group">
-
-                    <span class="card-number">01</span>
-
-                    <div class="card-content space-y-6">
-                        <span class="card-icon music-icon">
-                            <i class="fa-solid fa-guitar"></i>
-                        </span>
-
-                        <div>
-                            <p class="text-xs font-bold uppercase tracking-[.18em] text-pink-500 mb-2">
-                                Musica
-                            </p>
-
-                            <h2 class="text-2xl font-black text-slate-900 group-hover:text-pink-600 transition">
-                                Musica
-                            </h2>
-
-                            <p class="text-sm text-slate-500 leading-relaxed mt-3">
-                                Chitarra, registrazioni e playlist.
-                            </p>
-                        </div>
+            <div class="personal-sections-list">
+                <a class="personal-section reveal" href="personal/music.html" aria-label="Apri la sezione Musica">
+                    <div class="personal-section-copy">
+                        <div class="personal-section-meta">01 / Musica</div>
+                        <h3>Musica</h3>
+                        <p class="personal-section-description">Chitarra, registrazioni e playlist. Una raccolta di ciò che suono e ascolto.</p>
+                        <span class="personal-section-cta">Esplora la sezione <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
-
-                    <div class="card-footer pt-8 flex items-center justify-between">
-                        <span class="text-sm font-bold text-pink-600">
-                            Apri
-                        </span>
-                        <i class="fa-solid fa-arrow-right card-arrow text-pink-500"></i>
-                    </div>
-
+                    <span class="personal-section-visual" aria-hidden="true">
+                        <span class="personal-section-number">01</span>
+                        <i class="fa-solid fa-guitar"></i>
+                    </span>
                 </a>
 
-                <!-- Card 2: Memories -->
-                <a href="personal/nature.html"
-                   class="personal-card reveal group">
-
-                    <span class="card-number">02</span>
-
-                    <div class="card-content space-y-6">
-                        <span class="card-icon nature-icon">
-                            <i class="fa-solid fa-tree"></i>
-                        </span>
-
-                        <div>
-                            <p class="text-xs font-bold uppercase tracking-[.18em] text-cyan-600 mb-2">
-                                Viaggi e fotografie
-                            </p>
-
-                            <h2 class="text-2xl font-black text-slate-900 group-hover:text-cyan-600 transition">
-                                Viaggi
-                            </h2>
-
-                            <p class="text-sm text-slate-500 leading-relaxed mt-3">
-                                Fotografie scattate durante i viaggi.
-                            </p>
-                        </div>
+                <a class="personal-section reveal" href="personal/nature.html" aria-label="Apri la sezione Viaggi e fotografie">
+                    <div class="personal-section-copy">
+                        <div class="personal-section-meta">02 / Viaggi e fotografie</div>
+                        <h3>Viaggi</h3>
+                        <p class="personal-section-description">Fotografie e luoghi raccolti durante i viaggi.</p>
+                        <span class="personal-section-cta">Guarda le fotografie <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
-
-                    <div class="card-footer pt-8 flex items-center justify-between">
-                        <span class="text-sm font-bold text-cyan-600">
-                            Apri
-                        </span>
-                        <i class="fa-solid fa-arrow-right card-arrow text-cyan-500"></i>
-                    </div>
-
+                    <span class="personal-section-visual" aria-hidden="true">
+                        <span class="personal-section-number">02</span>
+                        <i class="fa-solid fa-camera-retro"></i>
+                    </span>
                 </a>
 
-                <!-- Card 3: Diario -->
-                <a href="personal/journal.html"
-                   class="personal-card reveal group">
-
-                    <span class="card-number">03</span>
-
-                    <div class="card-content space-y-6">
-                        <span class="card-icon journal-icon">
-                            <i class="fa-solid fa-pen-nib"></i>
-                        </span>
-
-                        <div>
-                            <p class="text-xs font-bold uppercase tracking-[.18em] text-yellow-600 mb-2">
-                                Newsletter
-                            </p>
-
-                            <h2 class="text-2xl font-black text-slate-900 group-hover:text-yellow-600 transition">
-                                Newsletter
-                            </h2>
-
-                            <p class="text-sm text-slate-500 leading-relaxed mt-3">
-                                Newsletter che leggo.
-                            </p>
-                        </div>
+                <a class="personal-section reveal" href="personal/journal.html" aria-label="Apri la sezione Newsletter">
+                    <div class="personal-section-copy">
+                        <div class="personal-section-meta">03 / Letture</div>
+                        <h3>Newsletter</h3>
+                        <p class="personal-section-description">Le newsletter che seguo e gli articoli che vale la pena leggere.</p>
+                        <span class="personal-section-cta">Vai alle newsletter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
-
-                    <div class="card-footer pt-8 flex items-center justify-between">
-                        <span class="text-sm font-bold text-yellow-700">
-                            Apri
-                        </span>
-                        <i class="fa-solid fa-arrow-right card-arrow text-yellow-600"></i>
-                    </div>
-
+                    <span class="personal-section-visual" aria-hidden="true">
+                        <span class="personal-section-number">03</span>
+                        <i class="fa-regular fa-newspaper"></i>
+                    </span>
                 </a>
-
             </div>
-
-            <!--
-                Per aggiungere nuove sezioni:
-                duplica una personal-card e modifica titolo,
-                descrizione, icona e href.
-            -->
-
         </section>
 
     </main>
