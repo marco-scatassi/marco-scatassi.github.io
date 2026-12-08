@@ -1096,3 +1096,9 @@ body.travel-page .page-hero-title {
     grid-row:auto;
   }
 }
+
+
+/* Cross-document chip transition: arrival flag is on <html>, page class is on <body>. */
+.hub-chip-arrival-pending .personal-page .hero-title-layout .title-chip {
+  view-transition-name:hub-chip-flight !important;
+}
