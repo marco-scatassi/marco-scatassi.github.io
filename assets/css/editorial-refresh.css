@@ -1,0 +1,263 @@
+/* Personal Hub — editorial visual refresh
+   Typography, chips, navigation and Personal landing sections. */
+:root {
+  --ph-font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ph-font-body: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ph-font-weight-display: 760;
+  --ph-letter-spacing-display: -.045em;
+}
+html, body { font-family: var(--ph-font-body); }
+h1, h2, h3, h4, .choice-name, .ph-brand { font-family: var(--ph-font-display); }
+button, input, textarea, select { font: inherit; }
+
+/* Home USB chips: less toy-like, more like a crafted hardware object. */
+.index-page .chip {
+  filter: drop-shadow(0 26px 28px rgba(23,40,59,.16));
+}
+.index-page .usb-drive {
+  inset: 20px 9px 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb,var(--accent) 38%,#dce5eb);
+  border-radius: 20px 20px 16px 16px;
+  background:
+    linear-gradient(118deg,rgba(255,255,255,.98),rgba(239,244,248,.96) 44%,rgba(211,222,231,.96));
+  box-shadow: inset 0 1px 0 #fff, inset 0 -12px 22px rgba(23,40,59,.08), 0 18px 34px rgba(23,40,59,.10);
+}
+.index-page .usb-drive::before {
+  top:-20px; width:42px; height:21px;
+  border-color:#aab8c2; border-radius:8px 8px 0 0;
+  background:linear-gradient(180deg,#c8d2da,#f8fafc);
+}
+.index-page .usb-drive::after { top:-15px; }
+.index-page .usb-inlay {
+  inset:9px;
+  padding:16px 0 13px;
+  border:1px solid color-mix(in srgb,var(--accent) 25%,#fff);
+  border-radius:13px;
+  background:linear-gradient(150deg,rgba(255,255,255,.98),color-mix(in srgb,var(--accent) 7%,#f1f5f8));
+}
+.index-page .usb-mark {
+  width:58px; height:58px; border-radius:18px;
+  border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);
+  background:rgba(255,255,255,.94);
+  box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 14%,transparent);
+}
+.index-page .chip-code { font-size:8px; letter-spacing:.2em; }
+.index-page .usb-led { width:5px; height:5px; opacity:.8; box-shadow:0 0 9px color-mix(in srgb,var(--accent) 65%,transparent); }
+
+/* Keep the destination chips visually continuous with the home hardware motif. */
+.hub-chip-destination .hub-usb-drive {
+  border-color:color-mix(in srgb,var(--accent) 38%,#dce5eb);
+  border-radius:17px 17px 13px 13px;
+  background:linear-gradient(118deg,rgba(255,255,255,.99),rgba(239,244,248,.97) 46%,rgba(211,222,231,.96));
+  box-shadow:inset 0 1px 0 #fff,inset 0 -9px 18px rgba(23,40,59,.08),0 12px 24px rgba(23,40,59,.10);
+}
+.hub-chip-destination .hub-usb-drive::before {
+  border-color:#aab8c2;
+  background:linear-gradient(180deg,#c8d2da,#f8fafc);
+}
+.hub-chip-destination .hub-usb-inlay {
+  border-color:color-mix(in srgb,var(--accent) 25%,#fff);
+  background:linear-gradient(150deg,rgba(255,255,255,.98),color-mix(in srgb,var(--accent) 7%,#f1f5f8));
+}
+.hub-chip-destination .hub-usb-mark {
+  border-color:color-mix(in srgb,var(--accent) 28%,#fff);
+  background:rgba(255,255,255,.94);
+  box-shadow:0 7px 18px color-mix(in srgb,var(--accent) 12%,transparent);
+}
+
+/* Refined shared navigation: quieter surface, clearer hierarchy, cleaner active state. */
+.ph-site-header {
+  background:rgba(248,250,252,.82);
+  border-bottom:1px solid rgba(23,40,59,.09);
+  box-shadow:0 5px 24px rgba(23,40,59,.035);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  backdrop-filter:blur(22px) saturate(150%);
+}
+.ph-nav-shell { min-height:72px; }
+.ph-brand { gap:10px; font-size:13px; font-weight:760; letter-spacing:-.035em; }
+.ph-brand-mark { width:8px; height:8px; flex-basis:8px; box-shadow:0 0 0 5px rgba(8,127,156,.08); }
+.ph-brand-context { margin-left:3px; font-size:9px; font-weight:650; letter-spacing:.13em; }
+.ph-nav-links { gap:3px; }
+.ph-nav-link {
+  min-height:38px; padding:0 12px; border:0; border-radius:9px;
+  color:#536276; font-size:11px; font-weight:680; letter-spacing:.005em;
+  transition:color 180ms ease,background 180ms ease,transform 180ms ease;
+}
+.ph-nav-link:hover {
+  color:var(--ph-color-ink); background:rgba(23,40,59,.045);
+  border-color:transparent; transform:none;
+}
+.ph-nav-link[aria-current="page"], .ph-nav-link[aria-current="location"] {
+  position:relative; color:var(--ph-color-cyan);
+  background:rgba(8,127,156,.07); border-color:transparent;
+}
+.ph-nav-link--primary {
+  color:var(--ph-color-cyan); background:transparent; border:1px solid rgba(8,127,156,.2);
+}
+.ph-nav-link--primary:hover { color:white; background:var(--ph-color-cyan); }
+@media(max-width:760px) {
+  .ph-nav-shell {
+    min-height:0; padding:9px 12px 10px !important;
+    background:transparent;
+  }
+  .ph-brand { min-height:28px !important; }
+  .ph-nav-links { gap:4px !important; }
+  .ph-nav-link {
+    min-height:39px !important; border:1px solid rgba(23,40,59,.075) !important;
+    border-radius:10px !important; background:rgba(255,255,255,.62) !important;
+    font-size:11px !important; font-weight:650;
+  }
+  .ph-nav-link[aria-current="page"], .ph-nav-link[aria-current="location"] {
+    color:var(--ph-color-cyan) !important;
+    border-color:rgba(8,127,156,.22) !important;
+    background:rgba(8,127,156,.075) !important;
+  }
+  .ph-nav-link--primary { border-color:rgba(8,127,156,.2) !important; }
+}
+
+/* Personal landing: editorial chapters instead of a grid of cards. */
+.personal-page .cyber-grid { opacity:.28; background-size:56px 56px; }
+.personal-page .ambient { opacity:.08; }
+.personal-page .personal-hero {
+  padding-top:clamp(66px,8vw,104px);
+  padding-bottom:clamp(54px,7vw,82px);
+}
+.personal-page .eyebrow {
+  gap:10px; padding:8px 12px;
+  border:1px solid rgba(23,40,59,.10);
+  border-radius:8px; background:rgba(255,255,255,.7);
+  box-shadow:none; color:#64748b;
+  font:700 10px/1.2 var(--ph-font-body); letter-spacing:.11em;
+}
+.personal-page .hero-title {
+  font-family:var(--ph-font-display);
+  font-weight:760; letter-spacing:-.055em;
+  background:linear-gradient(105deg,#17283b 18%,#087f9c 72%,#d93670);
+}
+.personal-page .personal-hero > p {
+  color:#5c6b7d; font-size:clamp(15px,1.3vw,17px);
+  letter-spacing:-.01em;
+}
+.personal-page .personal-discover {
+  width:min(100% - 48px,1152px);
+  padding-bottom:clamp(72px,9vw,112px);
+}
+.personal-page .personal-discover > .flex:first-child {
+  align-items:end; margin-bottom:18px; padding-bottom:22px;
+  border-bottom:1px solid rgba(23,40,59,.12);
+}
+.personal-page .personal-discover > .flex:first-child p {
+  margin-bottom:8px; font:700 10px/1.3 var(--ph-font-body);
+  letter-spacing:.14em; color:#718096;
+}
+.personal-page .personal-discover h2 {
+  font-family:var(--ph-font-display); font-weight:730;
+  letter-spacing:-.045em;
+}
+.personal-page .personal-sections-list { display:block; }
+.personal-page .personal-section {
+  --section-accent:var(--ph-color-cyan);
+  position:relative; display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(180px, .34fr);
+  align-items:center; gap:clamp(24px,5vw,76px);
+  min-height:260px; padding:clamp(34px,5vw,58px) clamp(12px,2vw,24px);
+  border-bottom:1px solid rgba(23,40,59,.12);
+  color:inherit; text-decoration:none; isolation:isolate;
+  transition:padding 280ms cubic-bezier(.2,.75,.25,1),background 280ms ease;
+}
+.personal-page .personal-section:first-child { border-top:1px solid rgba(23,40,59,.12); }
+.personal-page .personal-section:nth-child(1) { --section-accent:var(--ph-color-pink); }
+.personal-page .personal-section:nth-child(2) { --section-accent:var(--ph-color-cyan); }
+.personal-page .personal-section:nth-child(3) { --section-accent:#a87900; }
+.personal-page .personal-section::before {
+  content:""; position:absolute; z-index:-1; inset:0;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--section-accent) 6%,transparent),transparent 72%);
+  opacity:0; transition:opacity 280ms ease;
+}
+.personal-page .personal-section:hover,
+.personal-page .personal-section:focus-visible {
+  padding-inline:clamp(20px,3vw,38px);
+}
+.personal-page .personal-section:hover::before,
+.personal-page .personal-section:focus-visible::before { opacity:1; }
+.personal-page .personal-section:focus-visible { outline:2px solid var(--section-accent); outline-offset:3px; }
+.personal-page .personal-section-copy { min-width:0; }
+.personal-page .personal-section-meta {
+  display:flex; align-items:center; gap:12px; margin-bottom:20px;
+  color:var(--section-accent); font:700 10px/1.3 var(--ph-font-body);
+  letter-spacing:.13em; text-transform:uppercase;
+}
+.personal-page .personal-section-meta::before {
+  content:""; width:28px; height:1px; background:currentColor;
+}
+.personal-page .personal-section h3 {
+  margin:0; color:var(--ph-color-ink);
+  font:730 clamp(2rem,4.4vw,3.8rem)/1.04 var(--ph-font-display);
+  letter-spacing:-.06em;
+}
+.personal-page .personal-section-description {
+  max-width:540px; margin:18px 0 0; color:#5d6b7d;
+  font-size:clamp(14px,1.15vw,16px); line-height:1.75;
+}
+.personal-page .personal-section-visual {
+  position:relative; display:grid; place-items:center;
+  width:clamp(138px,18vw,208px); aspect-ratio:1; justify-self:end;
+  border:1px solid color-mix(in srgb,var(--section-accent) 22%,white);
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,white,color-mix(in srgb,var(--section-accent) 7%,#f4f7fb) 68%);
+  color:var(--section-accent);
+  box-shadow:0 16px 42px rgba(23,40,59,.055);
+  transition:transform 420ms cubic-bezier(.2,.75,.25,1),box-shadow 420ms ease;
+}
+.personal-page .personal-section-visual::before {
+  content:""; position:absolute; inset:12px; border:1px solid color-mix(in srgb,var(--section-accent) 16%,transparent); border-radius:50%;
+}
+.personal-page .personal-section-visual i { font-size:clamp(34px,4vw,48px); }
+.personal-page .personal-section-number {
+  position:absolute; right:12px; top:10px; color:rgba(23,40,59,.24);
+  font:650 10px/1 var(--ph-font-body); letter-spacing:.08em;
+}
+.personal-page .personal-section-cta {
+  display:inline-flex; align-items:center; gap:10px; margin-top:24px;
+  color:var(--section-accent); font-size:12px; font-weight:720;
+}
+.personal-page .personal-section-cta i { transition:transform 220ms ease; }
+.personal-page .personal-section:hover .personal-section-visual {
+  transform:translateY(-5px) rotate(5deg); box-shadow:0 24px 48px rgba(23,40,59,.10);
+}
+.personal-page .personal-section:hover .personal-section-cta i { transform:translateX(6px); }
+.personal-page footer { background:#17283b; }
+.personal-page footer .footer-accent { color:#51c6d9; }
+@media(max-width:760px) {
+  .personal-page .personal-hero,.personal-page .personal-discover { width:min(100% - 40px,620px); }
+  .personal-page .personal-hero { padding-top:50px; padding-bottom:48px; }
+  .personal-page .personal-discover { padding-bottom:64px; }
+  .personal-page .personal-section {
+    grid-template-columns:minmax(0,1fr) 108px; gap:16px;
+    min-height:210px; padding:30px 4px;
+  }
+  .personal-page .personal-section h3 { font-size:clamp(1.75rem,6vw,2.5rem); }
+  .personal-page .personal-section-visual { width:100px; }
+  .personal-page .personal-section-visual i { font-size:29px; }
+  .personal-page .personal-section:hover,.personal-page .personal-section:focus-visible { padding-inline:10px; }
+}
+@media(max-width:520px) {
+  .personal-page .personal-hero,.personal-page .personal-discover { width:min(100% - 32px,460px); }
+  .personal-page .personal-section {
+    grid-template-columns:minmax(0,1fr) 78px; gap:10px;
+    min-height:190px; padding:26px 2px;
+  }
+  .personal-page .personal-section-meta { gap:8px; margin-bottom:14px; font-size:9px; }
+  .personal-page .personal-section h3 { font-size:clamp(1.55rem,7vw,2.1rem); }
+  .personal-page .personal-section-description { margin-top:12px; font-size:13px; line-height:1.6; }
+  .personal-page .personal-section-visual { width:74px; }
+  .personal-page .personal-section-visual::before { inset:7px; }
+  .personal-page .personal-section-visual i { font-size:24px; }
+  .personal-page .personal-section-number { right:7px; top:7px; font-size:8px; }
+  .personal-page .personal-section-cta { margin-top:16px; font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .personal-page .personal-section,.personal-page .personal-section::before,
+  .personal-page .personal-section-visual,.personal-page .personal-section-cta i { transition:none!important; }
+}

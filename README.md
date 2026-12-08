@@ -436,3 +436,15 @@ Verifica effettuata: controllo statico dei riferimenti nei file HTML e presenza 
 La Home mantiene la propria esperienza dei chip USB e le transizioni dedicate. Il nuovo sistema non interviene sul player musicale, sulle chiamate API o sui flussi applicativi.
 
 Verifica: controllati staticamente i collegamenti ai due asset condivisi nelle sei pagine/template aggiornati. Non sono stati eseguiti test in browser, misure prestazionali o verifiche visuali responsive; tali controlli restano da fare prima del merge.
+
+### Refresh editoriale tipografia, chip e landing Personal
+
+È stato preparato un secondo livello di revisione visuale in `assets/css/editorial-refresh.css`, caricato in Home, Portfolio, Personal, Music, Viaggi e Newsletter.
+
+- Tipografia: Manrope per titoli e identità, DM Sans per testi e controlli; i font sono caricati da Google Fonts con preconnect.
+- Chip USB: superfici metalliche più pulite, dettagli interni meno skeuomorfici e ombre più controllate. Le regole sono applicate sia ai chip della Home sia ai chip di destinazione, preservando il nome di view transition condiviso.
+- Navigazione: header più leggero, blur più discreto, link meno simili a pulsanti e stato attivo più leggibile; la griglia mobile già prevista viene mantenuta per non reintrodurre lo swipe orizzontale.
+- Landing Personal: le tre card sono state sostituite da sezioni editoriali verticali, a tutta larghezza, con numerazione, descrizione, segno grafico e collegamento diretto alle pagine Musica, Viaggi e Newsletter.
+- Rimosso il vecchio effetto 3D del mouse sulle card, non più pertinente alla nuova struttura; il reveal ha ora un fallback quando IntersectionObserver non è disponibile o l'utente richiede movimento ridotto.
+
+Non sono stati modificati URL di destinazione, player, gallerie, newsletter, API o autenticazione. La verifica eseguita è statica su markup, riferimenti CSS/font, numero e destinazione delle tre sezioni. Non è stato eseguito un test browser o acquisito screenshot responsive: la resa effettiva deve ancora essere controllata prima del merge.
