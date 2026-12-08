@@ -481,3 +481,14 @@ Modifiche su `main`:
 - Le animazioni di ingresso sono legate all'intersezione con il viewport; mobile passa a una composizione a colonna e `prefers-reduced-motion` disattiva le transizioni.
 
 Verifiche statiche eseguite: presenza della classe gradiente nel titolo Portfolio, titolo Personal aggiornato, assenza del vecchio markup a righe, tre destinazioni interne preservate, observer collegato ai nuovi capitoli e regole responsive/reduced-motion presenti. Non è stato eseguito un test browser visuale.
+
+
+### Coerenza tra Personal e pagine di dettaglio — 2026-12-08
+
+Intervento su `main`:
+- La landing Personal alterna ora tre fondi molto leggeri, uno per capitolo, mantenendo lo sfondo complessivo continuo e senza separatori orizzontali.
+- Il titolo Newsletter non può più spezzarsi tra le lettere: dimensione e tracking si adattano alla larghezza disponibile e la parola resta unita.
+- Le pagine Musica, Viaggi e Newsletter condividono un sistema visivo derivato dalla landing: sfondo con texture e bagliori, hero tipografica con gradiente, superfici glass, tipografia Manrope/DM Sans e accenti grafici specifici (disco, orbita/mappa, foglio editoriale).
+- Nella navbar della landing Personal ho rimosso i link diretti alle tre sottopagine e inserito “Esplora”, che porta all'inizio del percorso. Le pagine di dettaglio mantengono invece i link tra sezioni: lì sono utili per spostarsi senza dover tornare alla panoramica.
+
+Verifiche statiche: classi semantiche presenti sui tre body; CSS condiviso caricato dopo gli stili specifici; navigazione landing senza link diretti alle sottopagine; tre link del percorso mantenuti; regole responsive e reduced-motion presenti. Nessun test browser visuale eseguito.
