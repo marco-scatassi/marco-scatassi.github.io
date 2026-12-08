@@ -919,3 +919,38 @@ body.newsletter-page .page-hero::after {
 @media(prefers-reduced-motion:reduce) {
   .personal-page .personal-chapter::after { transition:none; }
 }
+
+
+/* Personal visual refinement — one continuous atmosphere, quieter destination pages. */
+body.personal-page {
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(0,174,202,.10),transparent 36%),
+    radial-gradient(ellipse at 83% 48%,rgba(217,54,112,.075),transparent 34%),
+    radial-gradient(ellipse at 26% 88%,rgba(8,127,156,.08),transparent 38%),
+    linear-gradient(180deg,#f5f8fc 0%,#f8fafc 48%,#f5f8fc 100%);
+}
+.personal-page .cyber-grid { opacity:.12; }
+.personal-page .ambient { display:none; }
+.personal-page .personal-world { background:transparent; }
+
+/* Remove decorative halos and floating ornaments from Personal detail heroes.
+   The page identity now comes from typography, content and the shared palette. */
+body.personal-subpage .glow,
+body.personal-subpage .page-hero::before,
+body.personal-subpage .page-hero::after,
+body.personal-subpage .music-hero::before,
+body.personal-subpage .music-hero::after {
+  display:none !important;
+  content:none !important;
+}
+body.personal-subpage .page-hero-title,
+body.personal-subpage .music-hero h1 {
+  line-height:1.16;
+  padding-bottom:.10em;
+  overflow:visible;
+}
+body.travel-page .page-hero-title {
+  line-height:1.2;
+  padding-bottom:.16em;
+  letter-spacing:-.055em;
+}
