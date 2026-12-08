@@ -459,3 +459,13 @@ Intervento applicato direttamente a `main`:
 - Nessun URL, contenuto funzionale, API o flusso applicativo è stato modificato.
 
 Verifica eseguita: controllo statico dei selettori condivisi, del markup della hero, dei tre link e dell'observer dei capitoli. Non è stato eseguito un test browser visuale né uno screenshot; la resa e la sensibilità dello snap devono ancora essere controllate su desktop e mobile.
+
+
+### Correzione chip e titolo Personal — 2026-12-08
+
+Correzione successiva su `main`, dopo verifica dello screenshot fornito:
+- Rimossi dai chip di destinazione Portfolio e Personal i due pseudo-elementi che disegnavano il connettore USB. Il corpo del chip ora occupa il wrapper, con sagoma coerente con i chip mostrati in Home.
+- Ripristinato il clipping del gradiente sui glifi del titolo Personal tramite `background-clip:text` e `-webkit-text-fill-color:transparent`. La regola precedente aveva sovrascritto il clipping e mostrava un rettangolo pieno al posto delle lettere.
+- Ripristinato un layout flex esplicito tra titolo e chip, con impilamento su mobile.
+
+Verifica statica successiva: pseudo-elementi del connettore disattivati sui chip destinazione; regole di clipping del testo presenti; titolo e chip mantengono il layout responsive. Non è stato eseguito un test browser visuale.
