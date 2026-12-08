@@ -1,0 +1,13 @@
+/* Personal Hub — shared motion language */
+:root{--ph-motion-fast:180ms;--ph-motion-base:320ms;--ph-motion-slow:680ms;--ph-motion-ease:cubic-bezier(.22,.75,.25,1)}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased}
+::selection{color:#17283b;background:rgba(0,174,202,.22)}
+html.ph-motion-ready [data-ph-reveal]{opacity:0;transform:translate3d(0,22px,0);transition:opacity 680ms var(--ph-motion-ease),transform 680ms var(--ph-motion-ease);transition-delay:var(--ph-reveal-delay,0ms)}
+html.ph-motion-ready [data-ph-reveal].ph-is-visible{opacity:1;transform:none}
+.ph-nav-link,.ph-brand,button,a{-webkit-tap-highlight-color:transparent}
+.ph-nav-link{transition-duration:var(--ph-motion-base)}
+.ph-card--interactive,.ph-interactive{transition-timing-function:var(--ph-motion-ease)}
+@media(hover:hover) and (pointer:fine){.ph-card--interactive:hover{transform:translateY(-5px);box-shadow:0 22px 52px rgba(23,40,59,.13)}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:ph-page-out 160ms ease both}::view-transition-new(root){animation:ph-page-in 360ms var(--ph-motion-ease) both}@keyframes ph-page-out{to{opacity:.94}}@keyframes ph-page-in{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}html.ph-motion-ready [data-ph-reveal],html.ph-motion-ready [data-ph-reveal].ph-is-visible{opacity:1!important;transform:none!important;transition:none!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
