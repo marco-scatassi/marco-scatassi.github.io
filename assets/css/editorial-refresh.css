@@ -971,7 +971,7 @@ body.travel-page .page-hero-title {
   z-index:0;
   top:3%;
   bottom:3%;
-  left:clamp(43px,calc((100vw - 1120px)/2 + 39px),199px);
+  left:clamp(43px,calc(max(24px,(100vw - 1120px)/2) + clamp(4px,2vw,24px) + 15px),199px);
   width:1px;
   background:linear-gradient(
     180deg,
@@ -990,7 +990,7 @@ body.travel-page .page-hero-title {
   z-index:0;
   top:3%;
   bottom:3%;
-  left:clamp(39px,calc((100vw - 1120px)/2 + 35px),195px);
+  left:clamp(39px,calc(max(24px,(100vw - 1120px)/2) + clamp(4px,2vw,24px) + 11px),195px);
   width:9px;
   opacity:.65;
   background:
