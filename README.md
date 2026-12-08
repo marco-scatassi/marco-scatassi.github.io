@@ -469,3 +469,15 @@ Correzione successiva su `main`, dopo verifica dello screenshot fornito:
 - Ripristinato un layout flex esplicito tra titolo e chip, con impilamento su mobile.
 
 Verifica statica successiva: pseudo-elementi del connettore disattivati sui chip destinazione; regole di clipping del testo presenti; titolo e chip mantengono il layout responsive. Non è stato eseguito un test browser visuale.
+
+
+### Landing Personal a percorso visivo continuo e gradiente Portfolio — 2026-12-08
+
+Modifiche su `main`:
+- Il titolo hero di Portfolio usa lo stesso gradiente tipografico ciano/rosa della landing Personal, applicato ai glifi e non al rettangolo del titolo.
+- Il titolo Personal è ora “Musica, viaggi e newsletter”; rimossa la ripetizione del titolo nella descrizione.
+- Sostituito il vecchio elenco di righe con un unico percorso verticale senza divisori: tre capitoli cliccabili (Musica, Viaggi, Newsletter) su uno sfondo continuo con atmosfere cromatiche coordinate.
+- Ogni capitolo ha un apparato visivo dedicato costruito in CSS/HTML (vinile e waveform; fotografie, coordinate e traccia di viaggio; foglio editoriale e righe di testo), un riferimento descrittivo e un link alla pagina specifica.
+- Le animazioni di ingresso sono legate all'intersezione con il viewport; mobile passa a una composizione a colonna e `prefers-reduced-motion` disattiva le transizioni.
+
+Verifiche statiche eseguite: presenza della classe gradiente nel titolo Portfolio, titolo Personal aggiornato, assenza del vecchio markup a righe, tre destinazioni interne preservate, observer collegato ai nuovi capitoli e regole responsive/reduced-motion presenti. Non è stato eseguito un test browser visuale.
