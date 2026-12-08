@@ -448,3 +448,14 @@ Verifica: controllati staticamente i collegamenti ai due asset condivisi nelle s
 - Rimosso il vecchio effetto 3D del mouse sulle card, non più pertinente alla nuova struttura; il reveal ha ora un fallback quando IntersectionObserver non è disponibile o l'utente richiede movimento ridotto.
 
 Non sono stati modificati URL di destinazione, player, gallerie, newsletter, API o autenticazione. La verifica eseguita è statica su markup, riferimenti CSS/font, numero e destinazione delle tre sezioni. Non è stato eseguito un test browser o acquisito screenshot responsive: la resa effettiva deve ancora essere controllata prima del merge.
+
+
+### Revisione scroll immersivo Personal e uniformità chip — 2026-12-08
+
+Intervento applicato direttamente a `main`:
+- Home, Portfolio e Personal condividono ora la stessa resa delle superfici dei chip USB: finitura metallica, inlay, terminale e LED usano regole CSS allineate.
+- La hero Personal non affianca più il titolo a un chip che ne comprime la larghezza. Il titolo mantiene le due righe previste e il chip si sposta sotto il testo sui viewport stretti.
+- Le tre aree Personal diventano capitoli verticali ad altezza ampia, con scroll-snap progressivo su desktop e animazioni di ingresso/uscita per testo e segno grafico. Su mobile lo snap viene disattivato per lasciare scorrimento naturale; con `prefers-reduced-motion` le transizioni vengono rimosse.
+- Nessun URL, contenuto funzionale, API o flusso applicativo è stato modificato.
+
+Verifica eseguita: controllo statico dei selettori condivisi, del markup della hero, dei tre link e dell'observer dei capitoli. Non è stato eseguito un test browser visuale né uno screenshot; la resa e la sensibilità dello snap devono ancora essere controllate su desktop e mobile.
