@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="assets/css/page-redesign.css">
 
     <style>
+    @view-transition { navigation: auto; }
     ::view-transition-group(hub-chip-flight) { animation-duration: 1.7s; animation-timing-function: cubic-bezier(.22,.8,.25,1); }
     ::view-transition-image-pair(hub-chip-flight) { isolation: isolate; }
     ::view-transition-old(hub-chip-flight) { display: none; animation: none; mix-blend-mode: normal; }
@@ -454,6 +455,9 @@
             </div>
 
             <div class="hero-title-layout">
+                <h1 class="hero-title personal-main-title">
+                    Musica, viaggi<br class="hidden sm:block"> e newsletter
+                </h1>
                 <div class="hub-chip-destination personal title-chip" aria-label="Personal data chip">
                     <span class="hub-chip personal" aria-hidden="true">
                         <span class="hub-usb-drive">
@@ -465,9 +469,7 @@
                         </span>
                     </span>
                 </div>
-                <h1 class="hero-title personal-main-title">
-                    Musica, viaggi<br class="hidden sm:block"> e newsletter
-                </h1>
+
             </div>
 
             <p class="personal-hero-intro text-base md:text-xl text-slate-500 max-w-2xl mx-auto mt-8 leading-relaxed reveal">
@@ -486,7 +488,6 @@
                 <span class="world-orbit world-orbit-one"></span>
                 <span class="world-orbit world-orbit-two"></span>
                 <span class="world-grain"></span>
-                <span class="world-flow-marker"></span>
             </div>
 
             <a class="personal-chapter chapter-music" href="personal/music.html" aria-label="Apri la sezione Musica">
