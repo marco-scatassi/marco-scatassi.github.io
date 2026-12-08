@@ -1047,3 +1047,52 @@ body.travel-page .page-hero-title {
 @media(prefers-reduced-motion:reduce) {
   .personal-page .world-flow-marker { animation:none;top:3%;opacity:.8; }
 }
+
+
+/* Personal: uniform background and alternating travel composition. */
+.personal-page .personal-world {
+  background:#f5f8fc !important;
+}
+.personal-page .personal-world-backdrop::before,
+.personal-page .personal-world-backdrop::after,
+.personal-page .world-orbit,
+.personal-page .world-grain,
+.personal-page .world-flow-marker {
+  display:none !important;
+}
+.personal-page .personal-chapter::before,
+.personal-page .personal-chapter::after {
+  display:none !important;
+  opacity:0 !important;
+  background:none !important;
+}
+.personal-page .chapter-kicker span {
+  background:transparent !important;
+  box-shadow:none !important;
+}
+/* The destination must use the same named snapshot as the source chip on Index. */
+.personal-page.hub-chip-arrival-pending .hero-title-layout .title-chip {
+  view-transition-name:hub-chip-flight !important;
+}
+/* Viaggi alternates the composition: artwork left, copy right. */
+.personal-page .chapter-travel {
+  grid-template-columns:minmax(320px,1.08fr) minmax(0,.92fr);
+}
+.personal-page .chapter-travel .chapter-art {
+  grid-column:1;
+  grid-row:1;
+}
+.personal-page .chapter-travel .chapter-content {
+  grid-column:2;
+  grid-row:1;
+}
+@media(max-width:760px) {
+  .personal-page .chapter-travel {
+    grid-template-columns:1fr;
+  }
+  .personal-page .chapter-travel .chapter-art,
+  .personal-page .chapter-travel .chapter-content {
+    grid-column:1;
+    grid-row:auto;
+  }
+}
