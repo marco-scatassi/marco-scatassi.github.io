@@ -724,3 +724,198 @@ button, input, textarea, select { font: inherit; }
   .personal-page .chapter-content,.personal-page .chapter-art,
   .personal-page .personal-chapter::before { opacity:1;transform:none;transition:none; }
 }
+
+
+/* Personal landing refinements: alternating atmosphere without divider bars. */
+.personal-page .personal-world {
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(0,174,202,.09),transparent 36%),
+    radial-gradient(ellipse at 83% 48%,rgba(217,54,112,.065),transparent 34%),
+    linear-gradient(180deg,#f5f8fc 0%,#f8fafc 48%,#f5f8fc 100%);
+}
+.personal-page .personal-chapter {
+  grid-template-columns:minmax(0,1.02fr) minmax(280px,.98fr);
+}
+.personal-page .personal-chapter::after {
+  content:"";
+  position:absolute;
+  z-index:-2;
+  inset:0 -20vw;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 850ms ease;
+}
+.personal-page .chapter-music::after {
+  opacity:1;
+  background:linear-gradient(105deg,rgba(0,174,202,.035),rgba(255,255,255,.32) 54%,rgba(0,174,202,.025));
+}
+.personal-page .chapter-travel::after {
+  opacity:1;
+  background:linear-gradient(105deg,rgba(255,255,255,.24),rgba(217,54,112,.035) 68%,rgba(255,255,255,.12));
+}
+.personal-page .chapter-newsletter::after {
+  opacity:1;
+  background:linear-gradient(105deg,rgba(0,174,202,.025),rgba(255,255,255,.35) 52%,rgba(217,54,112,.035));
+}
+.personal-page .chapter-newsletter h2 {
+  white-space:nowrap;
+  font-size:clamp(2.55rem,5.25vw,5.15rem);
+  letter-spacing:-.085em;
+}
+@media(max-width:900px) {
+  .personal-page .personal-chapter { grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:28px; }
+  .personal-page .chapter-newsletter h2 { font-size:clamp(2.35rem,5.6vw,4.2rem); }
+}
+@media(max-width:760px) {
+  .personal-page .personal-chapter { grid-template-columns:1fr; }
+  .personal-page .chapter-newsletter h2 { font-size:clamp(2.8rem,10vw,4.5rem); }
+}
+@media(max-width:380px) {
+  .personal-page .chapter-newsletter h2 { font-size:clamp(2.2rem,9.5vw,2.7rem); }
+}
+
+/* Shared visual language for the three Personal destination pages. */
+body.personal-subpage {
+  --subpage-accent:#078da7;
+  --subpage-accent-soft:rgba(0,174,202,.11);
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(0,174,202,.105),transparent 32%),
+    radial-gradient(ellipse at 92% 38%,rgba(217,54,112,.075),transparent 31%),
+    linear-gradient(180deg,#f5f8fc 0%,#f9fbfd 46%,#f4f7fb 100%);
+  color:#17283b;
+  font-family:"DM Sans",Inter,system-ui,sans-serif;
+}
+body.personal-subpage::before {
+  content:"";
+  position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;
+  background-image:radial-gradient(rgba(23,40,59,.18) .55px,transparent .7px);
+  background-size:6px 6px;
+  mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
+}
+body.personal-subpage .glow { opacity:.13;filter:blur(110px); }
+body.personal-subpage main {
+  position:relative;
+  padding-top:clamp(56px,8vw,104px);
+  padding-bottom:clamp(80px,10vw,132px);
+}
+body.personal-subpage .page-hero,
+body.personal-subpage .music-hero {
+  position:relative;
+  isolation:isolate;
+  max-width:820px;
+  margin:0 auto clamp(54px,8vw,100px);
+  padding:clamp(28px,5vw,58px) 20px;
+}
+body.personal-subpage .page-hero::before,
+body.personal-subpage .music-hero::before {
+  content:"";
+  position:absolute;z-index:-1;inset:0 -8vw;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.78),transparent 68%),
+    radial-gradient(circle at 20% 20%,var(--subpage-accent-soft),transparent 28%);
+  border-radius:44%;
+}
+body.personal-subpage .page-hero-eyebrow,
+body.personal-subpage .music-hero > .reveal > p:first-child {
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--subpage-accent);
+  font:800 10px/1.4 "DM Sans",Inter,sans-serif;
+  letter-spacing:.2em;text-transform:uppercase;
+}
+body.personal-subpage .page-hero-eyebrow::before,
+body.personal-subpage .music-hero > .reveal > p:first-child::before {
+  content:"";display:inline-block;width:22px;height:1px;background:linear-gradient(90deg,var(--subpage-accent),#d93670);
+}
+body.personal-subpage .page-hero-title,
+body.personal-subpage .music-hero h1 {
+  display:block;
+  margin:0 auto;
+  width:fit-content;max-width:100%;
+  color:transparent !important;
+  background:linear-gradient(100deg,#172638 8%,#087f9c 58%,#d93670 96%);
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  font-family:"Manrope",Inter,sans-serif;
+  font-size:clamp(2.7rem,5.4vw,4.6rem);
+  font-weight:800;line-height:1.02;letter-spacing:-.065em;
+  text-wrap:balance;
+}
+body.personal-subpage .page-hero-description,
+body.personal-subpage .music-hero > .reveal > p:not(:first-child) {
+  max-width:620px;margin:22px auto 0;
+  color:#667789;font-size:clamp(15px,1.3vw,17px);line-height:1.85;
+}
+body.personal-subpage main > section:not(.page-hero):not(.music-hero) {
+  position:relative;
+  margin-top:clamp(36px,6vw,72px);
+}
+body.personal-subpage main > section:not(.page-hero):not(.music-hero)::before {
+  content:"";
+  position:absolute;z-index:-1;inset:-22px -24px;
+  border-radius:30px;
+  background:linear-gradient(110deg,rgba(255,255,255,.42),rgba(255,255,255,.08));
+  pointer-events:none;
+}
+body.personal-subpage .glass {
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:26px;
+  background:rgba(255,255,255,.66);
+  box-shadow:0 20px 55px rgba(23,40,59,.075),inset 0 1px 0 rgba(255,255,255,.85);
+  backdrop-filter:blur(18px);
+}
+body.personal-subpage main h2 {
+  color:#17283b;
+  font-family:"Manrope",Inter,sans-serif;
+  font-weight:800;letter-spacing:-.045em;
+}
+body.personal-subpage main h2::selection,
+body.personal-subpage main h1::selection { background:rgba(0,174,202,.2); }
+body.personal-subpage main .rounded-full.bg-cyan-100,
+body.personal-subpage main .rounded-full.bg-pink-100,
+body.personal-subpage main .rounded-full.bg-amber-100 {
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 5px 16px rgba(23,40,59,.055);
+}
+body.personal-subpage footer {
+  background:linear-gradient(110deg,#172638,#20384d 58%,#26364b);
+  border-top:1px solid rgba(0,174,202,.22);
+}
+body.personal-subpage footer a { transition:color .2s ease,transform .2s ease; }
+body.personal-subpage footer a:hover { transform:translateX(-3px); }
+
+/* Distinct visual signatures echo the Personal chapter artwork. */
+body.music-page { --subpage-accent:#078da7;--subpage-accent-soft:rgba(0,174,202,.14); }
+body.music-page .music-hero::after {
+  content:"";position:absolute;z-index:-1;right:2%;top:12%;width:70px;height:70px;
+  border:1px solid rgba(217,54,112,.24);border-radius:50%;
+  box-shadow:0 0 0 12px rgba(0,174,202,.035),0 0 0 26px rgba(217,54,112,.025);
+}
+body.travel-page { --subpage-accent:#168a9d;--subpage-accent-soft:rgba(22,138,157,.14); }
+body.travel-page .page-hero::after {
+  content:"";position:absolute;z-index:-1;right:3%;top:10%;width:86px;height:86px;
+  border:1px dashed rgba(22,138,157,.35);border-radius:50%;
+  box-shadow:inset 0 0 0 12px rgba(22,138,157,.035),inset 0 0 0 26px rgba(217,54,112,.035);
+}
+body.newsletter-page { --subpage-accent:#b45b83;--subpage-accent-soft:rgba(180,91,131,.13); }
+body.newsletter-page .page-hero::after {
+  content:"";position:absolute;z-index:-1;right:3%;top:8%;width:62px;height:78px;
+  border:1px solid rgba(180,91,131,.24);border-radius:5px;
+  background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(180,91,131,.035));
+  box-shadow:7px 7px 0 rgba(180,91,131,.06),14px 14px 0 rgba(0,174,202,.035);
+}
+@media(max-width:760px) {
+  body.personal-subpage main { padding-top:44px;padding-bottom:72px; }
+  body.personal-subpage .page-hero::after,
+  body.personal-subpage .music-hero::after { opacity:.38;transform:scale(.7);right:-2%; }
+  body.personal-subpage .page-hero,
+  body.personal-subpage .music-hero { padding-inline:12px; }
+}
+@media(max-width:420px) {
+  body.personal-subpage .page-hero::after,
+  body.personal-subpage .music-hero::after { opacity:.18; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .personal-page .personal-chapter::after { transition:none; }
+}
