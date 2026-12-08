@@ -261,3 +261,129 @@ button, input, textarea, select { font: inherit; }
   .personal-page .personal-section,.personal-page .personal-section::before,
   .personal-page .personal-section-visual,.personal-page .personal-section-cta i { transition:none!important; }
 }
+
+
+/* Shared USB chip finish: the home and destination components use one surface language. */
+.index-page .usb-drive,
+.hub-chip-destination .hub-usb-drive {
+  border:1px solid color-mix(in srgb,var(--accent) 38%,#dce5eb);
+  border-radius:18px 18px 14px 14px;
+  background:linear-gradient(118deg,rgba(255,255,255,.99),rgba(239,244,248,.97) 46%,rgba(211,222,231,.96));
+  box-shadow:inset 0 1px 0 #fff,inset 0 -10px 19px rgba(23,40,59,.085),0 15px 27px rgba(23,40,59,.105);
+}
+.index-page .usb-drive::before,
+.hub-chip-destination .hub-usb-drive::before {
+  top:-19px;width:40px;height:20px;
+  border-color:#aab8c2;border-radius:8px 8px 0 0;
+  background:linear-gradient(180deg,#c8d2da,#f8fafc);
+}
+.index-page .usb-drive::after,
+.hub-chip-destination .hub-usb-drive::after { top:-14px; }
+.index-page .usb-inlay,
+.hub-chip-destination .hub-usb-inlay {
+  inset:9px;padding:15px 0 12px;
+  border:1px solid color-mix(in srgb,var(--accent) 25%,#fff);
+  border-radius:12px;
+  background:linear-gradient(150deg,rgba(255,255,255,.98),color-mix(in srgb,var(--accent) 7%,#f1f5f8));
+}
+.index-page .usb-mark,
+.hub-chip-destination .hub-usb-mark {
+  width:54px;height:54px;border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);
+  border-radius:16px;background:rgba(255,255,255,.94);
+  box-shadow:0 9px 22px color-mix(in srgb,var(--accent) 13%,transparent);
+}
+.index-page .usb-led,
+.hub-chip-destination .hub-usb-led {
+  width:5px;height:5px;opacity:.82;
+  box-shadow:0 0 9px color-mix(in srgb,var(--accent) 65%,transparent);
+}
+.index-page .chip-code { font-size:8px;letter-spacing:.2em; }
+.hub-chip-destination .hub-chip-code { font-size:7px;letter-spacing:.2em; }
+
+@media(max-width:700px) {
+  .index-page .usb-drive::before,
+  .hub-chip-destination .hub-usb-drive::before { top:-13px;width:25px;height:14px; }
+  .index-page .usb-drive::after,
+  .hub-chip-destination .hub-usb-drive::after { top:-9px; }
+  .index-page .usb-inlay,
+  .hub-chip-destination .hub-usb-inlay { inset:6px;padding:9px 0 7px; }
+  .index-page .usb-mark,
+  .hub-chip-destination .hub-usb-mark { width:30px;height:30px;border-radius:9px;font-size:12px; }
+}
+
+/* Personal hero: keep the heading independent from the decorative chip. */
+.personal-page .personal-hero .hero-title-layout {
+  position:relative;display:block;width:min(100%,860px);min-height:clamp(112px,14vw,164px);
+  margin-inline:auto;padding:0 clamp(104px,12vw,144px) 0 0;
+}
+.personal-page .personal-hero .hero-title-layout .hero-title {
+  display:block;width:100%;max-width:100%;margin:0;text-align:center;
+  font-size:clamp(2.8rem,5.2vw,4.25rem);line-height:1.04;letter-spacing:-.05em;
+  white-space:normal;overflow-wrap:normal;
+}
+.personal-page .personal-hero .hero-title-layout .title-chip {
+  position:absolute;right:12px;top:50%;width:clamp(58px,6vw,78px);
+  height:clamp(92px,9.6vw,124px);margin:0;transform:translateY(-50%) rotate(18deg);
+}
+@media(max-width:760px) {
+  .personal-page .personal-hero .hero-title-layout {
+    display:flex;flex-direction:column;align-items:center;gap:18px;
+    min-height:0;padding:0;
+  }
+  .personal-page .personal-hero .hero-title-layout .hero-title {
+    width:100%;font-size:clamp(2.35rem,7.4vw,3.2rem);line-height:1.06;
+    letter-spacing:-.045em;
+  }
+  .personal-page .personal-hero .hero-title-layout .title-chip {
+    position:relative;top:auto;right:auto;transform:rotate(18deg);
+    width:52px;height:84px;
+  }
+}
+@media(max-width:420px) {
+  .personal-page .personal-hero .hero-title-layout .hero-title {
+    font-size:clamp(2.1rem,8.5vw,2.55rem);
+  }
+}
+
+/* Vertical chapters: scroll-led transitions inspired by immersive editorial sites. */
+@supports (scroll-snap-type:y proximity) {
+  html:has(body.personal-page) { scroll-snap-type:y proximity; }
+  .personal-page .personal-section { scroll-snap-align:start; }
+}
+.personal-page .personal-section {
+  min-height:min(86svh,780px);
+  padding-block:clamp(64px,9vh,112px);
+  overflow:hidden;
+}
+.personal-page .personal-section-copy {
+  opacity:.72;transform:translate3d(0,34px,0);
+  transition:opacity 700ms cubic-bezier(.22,.75,.25,1),transform 850ms cubic-bezier(.22,.75,.25,1);
+}
+.personal-page .personal-section-visual {
+  opacity:.62;transform:translate3d(0,54px,0) scale(.82) rotate(-8deg);
+  transition:opacity 850ms cubic-bezier(.22,.75,.25,1),transform 1050ms cubic-bezier(.22,.75,.25,1);
+}
+.personal-page .personal-section.is-active .personal-section-copy {
+  opacity:1;transform:translate3d(0,0,0);
+}
+.personal-page .personal-section.is-active .personal-section-visual {
+  opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0);
+}
+.personal-page .personal-section::after {
+  content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(23,40,59,.16),transparent);
+}
+.personal-page .personal-section:nth-child(2) .personal-section-visual { transition-delay:80ms; }
+.personal-page .personal-section:nth-child(3) .personal-section-visual { transition-delay:140ms; }
+@media(max-width:760px) {
+  html:has(body.personal-page) { scroll-snap-type:none; }
+  .personal-page .personal-section { min-height:64svh;padding-block:52px; }
+}
+@media(max-width:520px) {
+  .personal-page .personal-section { min-height:0;padding-block:38px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .personal-page .personal-section-copy,.personal-page .personal-section-visual {
+    opacity:1;transform:none;transition:none;
+  }
+}
